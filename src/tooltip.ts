@@ -74,3 +74,10 @@ export const lazyTooltip: ObjectDirective<Element, string> = {
     el.tooltip?.remove();
   },
 };
+
+declare module "vue" {
+  interface GlobalDirectives {
+    /** registered globally in main.ts */
+    vTooltip: typeof lazyTooltip;
+  }
+}
